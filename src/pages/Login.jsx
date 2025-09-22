@@ -1,13 +1,12 @@
 // src/pages/LoginPage.jsx
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
-import { useAuth } from "../auth/AuthContext"; // ✅ correct import
+import { useAuth } from "../auth/authContext";
 import Logo from "../assets/LogoBlue.png";
 
-// Role ke hisaab se route decide karna
 const routeByRole = (role) => {
   switch (role) {
-    case "super-admin":
+    case "parent":
       return "/";
     default:
       return "/";
@@ -15,10 +14,9 @@ const routeByRole = (role) => {
 };
 
 export default function LoginPage() {
-  const { login } = useAuth(); // ✅ useAuth se login function
+  const { login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
-
   const [formData, setFormData] = useState({ email: "", password: "", rememberMe: true });
   const [showPassword, setShowPassword] = useState(false);
   const [capsLock, setCapsLock] = useState(false);

@@ -1,13 +1,10 @@
 import React from 'react';
-import AdminImg from '../assets/LogoBlue.png'
-import {
-  LineChart, Line,
-  CartesianGrid,
-  XAxis, YAxis,
-  Tooltip,
-  ResponsiveContainer
-} from 'recharts';
+import AdminImg from '../assets/LogoBlue.png';
+import {NavLink} from 'react-router-dom';
+import {LineChart,Line,CartesianGrid,XAxis, YAxis,Tooltip,ResponsiveContainer} from 'recharts';
+import { useSelector } from "react-redux";
 export default function Dashboard() {
+    const { user } = useSelector((state) => state.auth) || {};
   const data = [
   { name: 'Jan', value: 400 },
   { name: 'Feb', value: 300 },
@@ -17,7 +14,6 @@ export default function Dashboard() {
   return (
     <>
      <div className="container  p-4">
-
         <div className="row stat-card mb-4">
             <div className="col-md-5  d-flex flex-column align-items-center justify-content-center p-3">
                 <div className=" rounded d-flex flex-column align-items-center justify-content-center" >
@@ -26,15 +22,22 @@ export default function Dashboard() {
                     <img src={AdminImg} className="card-img-top img-fluid rounded-circle border border-secondary w-25 " alt="Sample Image"/>
                     <div className="card-body">
 
-                        <h3 className="card-title fw-bold badge rounded-pill my-2 btn-theme text-white">Admin</h3>
+                        <h3 className="card-title fw-bold badge rounded-pill my-2 btn-theme text-white">
+                          {user?.role || "Admin"}
+                        </h3>
+                        <h2>{user?.firstName || "Admin First Name"} {user?.lastName||"Admin Last Name"}</h2>
                         <div>
-                        <small className='text-muted'>saadsaleem7452@gmail.com</small>
+                        <small className='text-muted'>
+                          {user?.email || "admin@example.com"}
+                        </small>
                         </div>
                         <div>
-                        <small className='text-muted'>+923075447452</small>
+                        <small className='my-2 badge badge-pill bg-success text-white'>
+                            {user?.status || "inactive"}
+                        </small>
                         </div>
                         <p className="card-text">This is a description of the image. It explains what is shown in the picture.</p>
-                        <a href="#" className="btn btn-theme">Edit Profile</a>
+                        <NavLink to='/my-profile' className="btn btn-theme">Edit Profile</NavLink>
                 </div>
             </div>
         </div>
@@ -51,23 +54,23 @@ export default function Dashboard() {
 
         <div className="row text-center">
             <div className="col-md-3 mb-3">
-                <div className="">
-                    <p className="fw-bold mb-0 btn-theme py-3 rounded shadow">Total agents in social media</p>
+                <div className="py-3">
+                    <NavLink to='/media-team' className="fw-bold mb-0 btn-theme text-decoration-none py-3 rounded shadow">Total agents in social media</NavLink>
                 </div>
             </div>
             <div className="col-md-3 mb-3">
-                <div>
-                    <p className="fw-bold mb-0 btn-theme py-3 rounded shadow">Total agents in Operations</p>
+                <div className='py-3'>
+                   <NavLink to='/courses-uploads' className="fw-bold mb-0 btn-theme text-decoration-none py-3 rounded shadow">Total agents in Operation</NavLink>
                 </div>
             </div>
             <div className="col-md-3 mb-3">
-                <div>
-                    <p className="fw-bold mb-0 btn-theme py-3 rounded shadow">Total agents in Digital marketing</p>
+                <div className='py-3'>
+                   <NavLink to='/marketing-team' className="fw-bold mb-0 btn-theme text-decoration-none py-3 rounded shadow">Total agents Digital Marketing</NavLink>
                 </div>
             </div>
               <div className="col-md-3 mb-3">
-                <div>
-                    <p className="fw-bold mb-0 btn-theme py-3 rounded shadow">Total agents in Level 2</p>
+                <div className='py-3'>
+                   <NavLink to='/level-2-team' className="fw-bold mb-0 btn-theme text-decoration-none py-3 rounded shadow">Total agents in Level 2</NavLink>
                 </div>
             </div>
         </div>

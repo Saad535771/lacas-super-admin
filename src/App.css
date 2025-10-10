@@ -607,8 +607,6 @@ color:var(--sidebar-text) !important;
       justify-content: space-between; /* Space out logo and toggle */
   }
 }
-
-
 /* login start */
  .lp-login { display: grid; grid-template-columns: 1fr; min-height: min(92vh, 900px); position: relative; isolation: isolate; }
         @media (min-width: 992px) { .lp-login { grid-template-columns: 1.1fr 1fr; } }
@@ -617,7 +615,6 @@ color:var(--sidebar-text) !important;
                     radial-gradient(800px 800px at 120% 120%, var(--blue) 0, rgba(57, 206, 255, 0.5) 40%, transparent 70%), }
         .lp-aside-inner { max-width: 520px; color: #fff; position: relative; z-index: 2; }
         .lp-badge { display: inline-block; padding: .4rem .75rem; border-radius: 2rem; font-size: .75rem; letter-spacing: .2px; background: rgba(255,255,255,.15); }
-
         .lp-orb { position: absolute; border-radius: 50%; filter: blur(30px); opacity: .35; animation: lp-float 12s ease-in-out infinite; pointer-events: none; }
         .lp-orb.lp-orb-a { width: 280px; height: 280px; top: 10%; left: 10%; background: radial-gradient(circle at 0% 40%, #fac460ff, transparent 60%); }
         .lp-orb.lp-orb-b { width: 360px; height: 360px; bottom: -10%; right: -5%; background: radial-gradient(circle at 70% 70%, rgb(228, 140, 8), transparent 70%); animation-delay: -2s; }

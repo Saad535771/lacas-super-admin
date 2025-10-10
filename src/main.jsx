@@ -1,10 +1,17 @@
-import { StrictMode } from 'react'
+import react,{ StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import "quill/dist/quill.snow.css";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap-icons/font/bootstrap-icons.css';
+import { Provider } from "react-redux";
+import store from "./redux/store";
+import 'react-toastify/dist/ReactToastify.css';
+import 'bootstrap/dist/css/bootstrap.min.css';
 createRoot(document.getElementById('root')).render(
-    <App />
+   
+    <Provider store={store}>
+      <App />
+    </Provider>
 )

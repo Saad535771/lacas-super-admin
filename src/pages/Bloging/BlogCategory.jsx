@@ -101,16 +101,16 @@ const BlogCategory = () => {
           <thead>
             <tr>
               <th scope="col">Name</th>
-              <th scope="col">Total Blog</th>
-              <th scope="col">Action</th>
+              <th scope="col" className='text-center'>Total Blog</th>
+              <th scope="col" className='text-center'>Action</th>
             </tr>
           </thead>
           <tbody>
             {categories.map((category) => (
               <tr key={category.id}>
                 <td>{category.name}</td>
-                <td>{category.totalBlog}</td>
-                <td>
+                <td className='text-center'>{category.totalBlog}</td>
+                <td className='d-flex justify-content-center'>
                   <button
                     className="btn btn-sm btn-light me-1"
                     onClick={() => handleEditClick(category.id)}
@@ -155,7 +155,7 @@ const BlogCategory = () => {
                 </p>
               </div>
               <div className="modal-footer">
-                <button
+                <button 
                   type="button"
                   className="btn btn-secondary"
                   onClick={() => setShowModal(false)}

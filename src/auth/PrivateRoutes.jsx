@@ -1,11 +1,10 @@
-// src/auth/PrivateRoute.jsx
 import React from 'react';
 import { Navigate, Outlet } from 'react-router-dom';
-import { useAuth } from './authContext';
+import { useSelector } from 'react-redux';
 
 export default function PrivateRoute() {
-  const { user } = useAuth();
-
+  const { user, loading } = useSelector((state) => state.auth); 
+  
   if (!user) {
     return <Navigate to="/auth/login" replace />;
   }

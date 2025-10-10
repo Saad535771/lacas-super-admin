@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import Logo from '../assets/LogoOrange.png';
 import Favicon from '../assets/LogoOrange.png';
-
+import { useDispatch } from 'react-redux';
+import { logout } from '../redux/authSlice';
 // Custom Hook to check screen size
 const useMediaQuery = (query) => {
   const [matches, setMatches] = useState(window.matchMedia(query).matches);
@@ -18,6 +19,7 @@ const useMediaQuery = (query) => {
 };
 
 const Sidebar = () => {
+  const dispatch = useDispatch();
   const isDesktop = useMediaQuery('(min-width: 992px)');
   const [isHoverExpanded, setIsHoverExpanded] = useState(false);
   const [isMobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -53,10 +55,10 @@ const Sidebar = () => {
   }, [location.pathname]);
 
   // ✅ Logout function
-  const handleLogOut = () => {
-    localStorage.removeItem('user'); // localStorage se user delete
-    navigate('/auth/login'); // login page pe redirect
-  };
+ const handleLogOut = () => {
+  dispatch(logout()); 
+  navigate('/auth/login'); 
+};
 
   return (
     <>
@@ -96,6 +98,7 @@ const Sidebar = () => {
           <SidebarItem to="" icon="bi bi-house-door-fill" text="Dashboard" isExpanded={shouldBeExpanded} />
           <SidebarItem to="/courses-uploads" icon="bi bi-cloud-arrow-up-fill" text="Courses uploads" isExpanded={shouldBeExpanded} />
           <SidebarItem to="/students-uploads" icon="bi bi-cloud-arrow-up-fill" text="Students uploads" isExpanded={shouldBeExpanded} />
+          <SidebarItem to="/all-tutors" icon="bi bi-duffle-fill" text="Tutors" isExpanded={shouldBeExpanded} />
           <SidebarItem to="/business-updates" icon="bi bi-briefcase-fill" text="Business updates" isExpanded={shouldBeExpanded} />
           <SidebarItem to="/blogging" icon="bi bi-pencil-square" text="Blogging" isExpanded={shouldBeExpanded} />
           <SidebarItem to="/marketing-updates" icon="bi bi-megaphone-fill" text="Marketing Updates" isExpanded={shouldBeExpanded} />

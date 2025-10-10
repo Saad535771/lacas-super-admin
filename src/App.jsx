@@ -1,6 +1,5 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import { AuthProvider } from './auth/authContext';
 import PrivateRoute from './auth/PrivateRoutes';
 import Layout from './Components/Layout';
 import Login from './pages/Login';
@@ -34,15 +33,20 @@ import AdminSupport from './pages/AdminSupport/AdminSupport';
 import {TeacherSupport}  from './pages/TeacherSupport/TeacherSupport';
 import { StundentSupport } from './pages/StudentSupport/StudentSupport';
 import SocialMediaLinks from './pages/SocialMediaLinks/SocialMediaLinks';
-
-
+import ForgetPassword from './pages/authenticationPages/ForgotPasswordPage';
+import ResetPassword from './pages/authenticationPages/ResetPassword';
+import RegisterPage from './auth/RegisterPage';
+import OtpVerification from './pages/authenticationPages/OTPVerification';
 function App() {
   return (
-    <AuthProvider>
       <BrowserRouter>
         <Routes>
           {/* Public route */}
           <Route path="/auth/login" element={<Login />} />
+          <Route path="/auth/forgot-password" element={<ForgetPassword />} />
+          <Route path="/auth/reset-password" element={<ResetPassword />} />
+           <Route path="/auth/otp-verify" element={<OtpVerification />} />
+          <Route path="/auth/register" element={<RegisterPage />} />
           {/* Protected/layout routes */}
           <Route element={<PrivateRoute />}>
             <Route element={<Layout />}>
@@ -81,7 +85,6 @@ function App() {
           </Route>  
         </Routes>
       </BrowserRouter>
-    </AuthProvider>
   );
 }
 

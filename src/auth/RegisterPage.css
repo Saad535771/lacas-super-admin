@@ -1,0 +1,50 @@
+.main-sec-register{
+        height:auto;
+        background: radial-gradient(100% 100% at -10% 10%, transparent 70%),
+                    radial-gradient(800px 800px at 100% 100%, #0ea5e9 0, rgba(57, 206, 255, 0.5) 40%, transparent 70%);
+      }
+      .rp-register { 
+        display: grid; grid-template-columns: 1fr; min-height: min(100vh, 900px); position: relative; isolation: isolate; }
+      @media (min-width: 992px) { .rp-register { grid-template-columns: 1.1fr 1fr; } }
+
+      .rp-aside { position: relative; padding: 3rem; background: radial-gradient(1200px 600px at -10% 10%, transparent 70%),
+                  radial-gradient(800px 800px at 120% 120%, #0ea5e9 0, rgba(12, 101, 184, 0.5) 40%, transparent 70%); overflow: hidden; }
+      .rp-aside-inner { max-width: 520px; color: #fff; position: relative; z-index: 2; }
+      .rp-aside-copy { color: rgba(0, 0, 0, 0.9); }
+      .rp-badge { display: inline-block; padding: .4rem .75rem; border-radius: 2rem; font-size: .75rem; letter-spacing: .2px; background: rgba(255,255,255,.18);}
+      .rp-orb { position: absolute; border-radius: 50%; filter: blur(20px); opacity: .35; animation: rp-float 12s ease-in-out infinite; pointer-events: none; }
+      .rp-orb.rp-orb-a { width: 280px; height: 240px; top: 10%; left: 10%; background: radial-gradient(circle at 0% 40%, #60a5fa, transparent 60%); }
+      .rp-orb.rp-orb-b { width: 360px; height: 360px; bottom: -10%; right: -5%; background: radial-gradient(circle at 70% 70%, #f43f5e, transparent 70%); animation-delay: -2s; }
+      .rp-orb.rp-orb-c { width: 220px; height: 220px; bottom: 20%; left: -6%; background: radial-gradient(circle at 60% 60%, #22d3ee, transparent 60%); animation-delay: -1s; }
+      @keyframes rp-float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(8px) } }
+
+      .rp-main { display: grid; place-items: center;}
+      .rp-card { width: min(700px, 94vw);background: rgba(5, 22, 103, 0.08); border-radius: 1.25rem; overflow: hidden; 
+        box-shadow: 0 20px 60px rgba(2,6,23,.08); position: relative; }
+      .rp-card-body { padding: clamp(1.25rem, 2vw + 1rem, 2.5rem); }
+
+      .rp-input { border-radius: 1.9rem; border: 1px solid rgba(2,6,23,.08); transition: border-color .2s ease, box-shadow .2s ease, background .2s ease; background: rgba(255,255,255,.9); }
+      .rp-input:focus, .rp-input:focus-within { border-color: rgba(218, 75, 23, 0.45); box-shadow: 0 0 0 .25rem rgba(59,130,246,.15); }
+
+      .rp-password-toggle { text-decoration: none; border: none; background: transparent; }
+
+      .rp-lift { transition: transform .2s ease, box-shadow .2s ease; }
+      .rp-lift:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(220, 97, 44, 0.12); }
+
+      .rp-gradient-text { font-size: clamp(1.6rem, 2.6vw, 2.2rem); background: linear-gradient(90deg, #60a5fa, #f472b6, #22d3ee); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+      [data-rp-animate] { opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; }
+      .rp-card[data-rp-animate] { opacity: 1; transform: none; }
+
+      .rp-quickfill .btn { border-radius: 999px; }
+
+      .rp-strength { height: 8px; background: rgba(2,6,23,.06); border-radius: 999px; overflow: hidden; }
+      .rp-strength-bar { height: 100%; background: linear-gradient(90deg, #d20404ff, #ed9600ff, #00f6a4ff, #00fd5dff); width: 0%; transition: width .3s ease; }
+
+      /* Guard against global collisions */
+      .rp-register * { box-sizing: border-box; }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rp-orb { animation: none; }
+        .rp-lift, .rp-card, [data-rp-animate] { transition: none !important; }
+      }

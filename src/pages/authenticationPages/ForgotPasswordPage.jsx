@@ -18,18 +18,17 @@ const ForgetPassword = () => {
     loadingBarRef.current.continuousStart();
 
     try {
-      const response = await axios.post(`${API_BASE_URL}auth/api/forgot-password`, { email });
+      const response = await axios.post(`${API_BASE_URL}auth/forgot-password`, { email });
 
       // ✅ Check based on API message since backend doesn't send "status" or "success"
       if (
-        response.data.message === "OTP sent to your email address" ||
-        response.data.success === true ||
-        response.data.status === true
-      ) {
-        setAlert({
-          type: "success",
-          message: response.data.message || "OTP sent successfully!",
-        });
+  response.data.msg === "Email successfully sent to your email" ||
+  response.data.message === "OTP sent to your email address" || response.data.success === true ||response.data.status === true
+) {
+  setAlert({
+    type: "success",
+    message: response.data.msg || response.data.message || "OTP sent successfully!",
+  });
 
         loadingBarRef.current.complete();
 
@@ -83,13 +82,14 @@ const ForgetPassword = () => {
                 {alert.message}
               </div>
             )}
-
+            <div className='d-flex justify-content-center'>
             <button
               type="submit"
-              className="btn btn-primary w-100 btn-lg rounded-3"
+              className="btn btn-theme rounded-pill"
             >
               Send OTP
             </button>
+            </div>
           </form>
         </div>
       </div>

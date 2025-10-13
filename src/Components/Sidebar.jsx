@@ -124,6 +124,8 @@ const Sidebar = () => {
 
           <SidebarItem to="/my-profile" icon="bi bi-person-circle" text="My Profile" isExpanded={shouldBeExpanded} />
           <SidebarItem to="/social-media-links" icon="bi bi-share-fill" text="Social media links" isExpanded={shouldBeExpanded} />
+          <SidebarItem to="/contact-with-us" icon="bi bi-share-fill" text="Contact with Us" isExpanded={shouldBeExpanded} />
+
 
           {/* ✅ Logout button */}
           <li className="menu-item d-flex justify-content-start align-items-center border-none" title="Log out"  >

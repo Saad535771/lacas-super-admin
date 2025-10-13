@@ -15,7 +15,6 @@ const AllStudentsTable = () => {
         <button className="btn btn-theme text-white rounded-pill">Add new student</button>
       </div>
       <hr className="my-4" />
-
       {/* Search and Filter Section */}
       <div className="row g-3 align-items-center mb-4">
         <div className="col-auto">

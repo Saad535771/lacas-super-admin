@@ -10,10 +10,8 @@ const ResetPassword = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // 📨 Get email & otp from previous page
+  // Get email & otp from previous page
   const { email, otp } = location.state || {};
-
-
   const [password, setPassword] = useState("");
   const [confirmPass, setConfirmPass] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -21,7 +19,6 @@ const ResetPassword = () => {
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
-
   const handleReset = async (e) => {
     e.preventDefault();
     setErrorMsg("");
@@ -42,16 +39,14 @@ const ResetPassword = () => {
       );
       return;
     }
-
     setLoading(true);
     try {
-      const response = await axios.post(`${API_BASE_URL}auth/api/reset-password`, {
+      const response = await axios.post(`${API_BASE_URL}auth/reset-password`, {
         email,
         otp,
         newPassword: password,
       });
-
-      // ✅ Move to login page when password reset success
+      // Move to login page when password reset success
       if (response.data?.message === "Password reset successfully") {
         setSuccessMsg("Password reset successful! Redirecting to login...");
         setTimeout(() => navigate("/auth/login"), 2000);
@@ -82,8 +77,7 @@ const ResetPassword = () => {
               readOnly
             />
           </div>
-
-          {/* ✅ Hidden OTP (received from previous page) */}
+          {/* Hidden OTP (received from previous page) */}
           <input type="hidden" value={otp} />
 
           <div className="mb-3 position-relative">
@@ -100,13 +94,11 @@ const ResetPassword = () => {
               <span
                 className="input-group-text"
                 style={{ cursor: "pointer" }}
-                onClick={() => setShowPassword(!showPassword)}
-              >
+                onClick={() => setShowPassword(!showPassword)}>
                 {showPassword ? <EyeOff /> : <Eye />}
               </span>
             </div>
           </div>
-
           <div className="mb-3 position-relative">
             <label className="form-label fw-bold">Confirm Password</label>
             <div className="input-group">
@@ -116,21 +108,17 @@ const ResetPassword = () => {
                 placeholder="Confirm password"
                 value={confirmPass}
                 onChange={(e) => setConfirmPass(e.target.value)}
-                required
-              />
+                required/>
               <span
                 className="input-group-text"
                 style={{ cursor: "pointer" }}
-                onClick={() => setShowConfirm(!showConfirm)}
-              >
+                onClick={() => setShowConfirm(!showConfirm)}>
                 {showConfirm ? <EyeOff /> : <Eye />}
               </span>
             </div>
           </div>
-
           {errorMsg && <div className="alert alert-danger py-2 text-center">{errorMsg}</div>}
           {successMsg && <div className="alert alert-success py-2 text-center">{successMsg}</div>}
-
           <button
             type="submit"
             className="btn btn-primary w-100 btn-lg rounded-3"
@@ -147,5 +135,4 @@ const ResetPassword = () => {
     </div>
   );
 };
-
 export default ResetPassword;

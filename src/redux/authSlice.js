@@ -7,13 +7,13 @@ export const loginUser = createAsyncThunk(
   "auth/loginUser",
   async ({ email, password }, { rejectWithValue }) => {
     try {
-      const response = await axios.post(`${API_BASE_URL}auth/api/login`, {
+      const response = await axios.post(`${API_BASE_URL}auth/login`, {
         email,
         password,
       });
       if (response.data && response.data.user && response.data.accessToken) {
         const userData = response.data.user;
-        const token = response.data.accessToken; // ✅ accessToken کو variable میں لیا
+        const token = response.data.accessToken;
 
         localStorage.setItem("user", JSON.stringify(userData));
         localStorage.setItem("token", token);

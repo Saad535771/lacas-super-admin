@@ -50,7 +50,7 @@ const OtpVerification = () => {
     setErrorMsg("");
 
     try {
-      const response = await axios.post(`${API_BASE_URL}auth/api/verify-otp`, {
+      const response = await axios.post(`${API_BASE_URL}auth/verify-otp`, {
         email,
         otp: otpCode,
       });

@@ -1,4 +1,3 @@
-// src/redux/slices/profileSlice.js
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 // ✅ API call thunk
@@ -7,8 +6,7 @@ export const fetchProfile = createAsyncThunk(
   "profile/fetchProfile",
   async (token, { rejectWithValue }) => {
     try {
-      const response = await axios.get(API_BASE_URL+"auth/api/profile", {
-        
+      const response = await axios.get(API_BASE_URL+"auth/profile", {  
         headers: {
           Authorization: `Bearer ${token}`,
         },

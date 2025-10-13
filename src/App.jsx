@@ -37,6 +37,9 @@ import ForgetPassword from './pages/authenticationPages/ForgotPasswordPage';
 import ResetPassword from './pages/authenticationPages/ResetPassword';
 import RegisterPage from './auth/RegisterPage';
 import OtpVerification from './pages/authenticationPages/OTPVerification';
+import AllTutorsListing from './pages/AllTutors/AllTutorsListing';
+import AddNewTutor from './pages/AllTutors/AddNewTutor';
+import ContactWithUs from './pages/ContactWithUs/ContactWithUs';
 function App() {
   return (
       <BrowserRouter>
@@ -71,8 +74,8 @@ function App() {
               <Route path="/admin-support/teacher" element={<TeacherSupport/>} />
               <Route path="/admin-support/student" element={<StundentSupport/>} />
               <Route path="/social-media-links" element={<SocialMediaLinks/>} />
-
-            
+              <Route path="/all-tutors" element={<AllTutorsListing/>} />
+              <Route path="/all-tutors/add-new-tutors" element={<AddNewTutor/>} />
               <Route path="/students-uploads/add-new-lecture" element={<AddNewLectureForm />} />
               <Route path="/bussiness-uploads/add-new-entry" element={<NewEntryForm />} />
               <Route path="/bussiness-uploads/new-cases" element={<NewCasesTable />} />
@@ -80,6 +83,8 @@ function App() {
               <Route path="/bussiness-uploads/solved-cases" element={<SolvedCases />} />
               <Route path="/bussiness-uploads/rejected-cases" element={<RejectedCases />} />
               <Route path="/bussiness-uploads/all-students" element={<AllStudentsTable />} />
+              <Route path="/contact-with-us" element={<ContactWithUs />} />
+
               <Route path="/my-profile" element={<MyProfile />} />
             </Route>
           </Route>  

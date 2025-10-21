@@ -39,21 +39,16 @@ export default function ContactWithUs() {
       setLoading(false);
     }
   };
-
   useEffect(() => {
     fetchContacts(page);
   }, [page]);
-
   const totalPages = Math.ceil(total / limit);
-
   const handleNext = () => {
     if (page < totalPages) setPage(page + 1);
   };
-
   const handlePrev = () => {
     if (page > 1) setPage(page - 1);
   };
-
   return (
     <div className="bg-light min-vh-100 p-4">
       {/* Header Section */}
